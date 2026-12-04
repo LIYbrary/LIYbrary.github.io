@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LIYbrary – Free Learn It Yourself Practice Apps</title>
-<meta name="description" content="LIYbrary, the Learn It Yourself library: free practice apps for singing, phonics, geography bee prep and Science Olympiad Codebusters ciphers.">
+<meta name="description" content="LIYbrary, the Learn It Yourself library: free practice apps for singing, phonics, fractions and decimals, geography bee prep and Science Olympiad Codebusters ciphers.">
 <meta name="author" content="Maitreyee Singh">
 <meta name="theme-color" content="#17112e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317112e'/%3E%3Crect x='14' y='14' width='9' height='36' rx='2' fill='%23b9a3ff'/%3E%3Crect x='26' y='18' width='9' height='32' rx='2' fill='%23ff9b7a'/%3E%3Crect x='38' y='12' width='9' height='38' rx='2' transform='rotate(12 42 31)' fill='%236fd8ff'/%3E%3C/svg%3E">
@@ -38,8 +38,12 @@ h1 em{font-style:normal;font-weight:400;color:var(--coral)}
 .cta{display:inline-block;background:var(--sun);color:var(--night);border-radius:99px;padding:14px 26px;font-weight:750;text-decoration:none}
 
 /* The shelf: books never move. A bookmark fades in, in the space kept free above them */
-.shelf{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:7px;height:470px;padding-right:40px}
-.book{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;flex:0 1 100px;min-width:0;height:calc(var(--size)*.69);
+.shelf{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:6px;height:470px;padding:0 34px 16px 10px}
+/* A wooden plank the books stand on, with a soft shadow line under the spines */
+.shelf::after{content:"";position:absolute;left:0;right:14px;bottom:0;height:16px;border-radius:4px 4px 0 0;
+  background:linear-gradient(#a87444,#7a4f2a);box-shadow:inset 0 3px 0 #c9945f,0 -2px 10px #0006}
+.book{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;flex:0 1 88px;
+  box-shadow:inset -8px 0 0 #17112e1f,inset 6px 0 0 #ffffff33;min-width:0;height:calc(var(--size)*.69);
   padding:22px 0 14px;border-radius:12px 12px 0 0;background:var(--color);color:var(--night);text-decoration:none;transition:filter .35s ease}
 .book::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:#17112e30}
 .book b{writing-mode:vertical-rl;transform:rotate(180deg);font:800 1.15rem var(--display);white-space:nowrap;margin:auto}
@@ -60,7 +64,7 @@ h1 em{font-style:normal;font-weight:400;color:var(--coral)}
 
 /* Gold cord from the bookmark down to its book: eyelet, twisted silk, knot, tassel.
    Its length is the empty space between that bookmark and that book, plus a little tuck at each end. */
-.book{--gap:calc(302px - var(--size)*.69);--lift:0px}
+.book{--gap:calc(286px - var(--size)*.69);--lift:0px}
 .cord{position:absolute;z-index:2;left:85%;bottom:calc(100% - 9px);width:3px;margin-left:-1.5px;height:calc(var(--gap) - var(--lift) + 22px);
   transform-origin:50% 100%;background:repeating-linear-gradient(155deg,#f3d58c 0 2px,#b88a35 2px 4px);
   opacity:0;pointer-events:none;transition:opacity .12s ease}
@@ -84,13 +88,14 @@ footer{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;co
 @media (max-width:800px){
   .intro{grid-template-columns:minmax(0,1fr);padding-top:20px;gap:28px}
   .copy{padding-bottom:0}
-  .shelf{height:392px;gap:5px;padding-right:30px}
+  .shelf{height:392px;gap:4px;padding:0 26px 12px 4px}
+  .shelf::after{height:12px}
   .book{height:calc(var(--size)*.58);padding:18px 0 10px}
   .book b{font-size:.94rem}
   .book:last-child{transform:rotate(5deg)}
   .book img{width:32px;height:32px;border-radius:9px}
   .prompt,.note{height:146px}
-  .book{--gap:calc(246px - var(--size)*.58)}
+  .book{--gap:calc(234px - var(--size)*.58)}
   .book:last-child{--lift:-5px}
   .book:last-child .cord{transform:rotate(-5deg)}
   .cord::after{width:14px;height:44px}
@@ -109,10 +114,10 @@ footer{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;co
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LIYbrary">
 <meta property="og:title" content="LIYbrary – Free Learn It Yourself Practice Apps">
-<meta property="og:description" content="LIYbrary, the Learn It Yourself library: free practice apps for singing, phonics, geography bee prep and Science Olympiad Codebusters ciphers.">
+<meta property="og:description" content="LIYbrary, the Learn It Yourself library: free practice apps for singing, phonics, fractions and decimals, geography bee prep and Science Olympiad Codebusters ciphers.">
 <meta property="og:url" content="https://liybrary.github.io/">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"LIYbrary","alternateName":"Learn It Yourself library","url":"https://liybrary.github.io/","description":"LIYbrary, the Learn It Yourself library: free practice apps for singing, phonics, geography bee prep and Science Olympiad Codebusters ciphers.","publisher":{"@type":"Organization","name":"LIYbrary","url":"https://liybrary.github.io/"}},{"@type":"ItemList","name":"LIYbrary apps","itemListElement":[{"@type":"ListItem","position":1,"name":"Vocalize","url":"https://maitreyeesingh2012-arch.github.io/vocalize/"},{"@type":"ListItem","position":2,"name":"Sound Garden","url":"https://liybrary.github.io/sound_garden/"},{"@type":"ListItem","position":3,"name":"Geography Bee Practice","url":"https://liybrary.github.io/geography_bee/"},{"@type":"ListItem","position":4,"name":"Codebusters Speed Guide","url":"https://liybrary.github.io/codebusters-speedpractise/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"LIYbrary","alternateName":"Learn It Yourself library","url":"https://liybrary.github.io/","description":"LIYbrary, the Learn It Yourself library: free practice apps for singing, phonics, fractions and decimals, geography bee prep and Science Olympiad Codebusters ciphers.","publisher":{"@type":"Organization","name":"LIYbrary","url":"https://liybrary.github.io/"}},{"@type":"ItemList","name":"LIYbrary apps","itemListElement":[{"@type":"ListItem","position":1,"name":"Sound Garden","url":"https://liybrary.github.io/sound_garden/"},{"@type":"ListItem","position":2,"name":"Fraction Bakery","url":"https://liybrary.github.io/Fraction-bakery/"},{"@type":"ListItem","position":3,"name":"Geography Bee Practice","url":"https://liybrary.github.io/geography_bee/"},{"@type":"ListItem","position":4,"name":"Codebusters Speed Guide","url":"https://liybrary.github.io/codebusters-speedpractise/"},{"@type":"ListItem","position":5,"name":"Vocalize","url":"https://maitreyeesingh2012-arch.github.io/vocalize/"}]}]}</script>
 </head>
 <body>
 <header class="hero">
@@ -129,14 +134,16 @@ footer{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;co
     </div>
     <div class="shelf" id="apps">
       <p class="prompt" aria-hidden="true">Every book opens a new skill</p>
-      <a class="note" id="note-vocalize" data-app="vocalize" tabindex="-1" style="--color:var(--violet)" href="https://maitreyeesingh2012-arch.github.io/vocalize/"><strong>Vocalize</strong>Your vocal coach. Sing, and get feedback on pitch, breath, vibrato and tone.<small>Ages 13+ <span>Open app →</span></small></a>
       <a class="note" id="note-sound_garden" data-app="sound_garden" tabindex="-1" style="--color:var(--coral)" href="https://liybrary.github.io/sound_garden/"><strong>Sound Garden</strong>Phonics games with blends, digraphs and vowel teams, in a garden that grows as you learn.<small>Early readers <span>Open app →</span></small></a>
+      <a class="note" id="note-fraction-bakery" data-app="fraction-bakery" tabindex="-1" style="--color:var(--sun)" href="https://liybrary.github.io/Fraction-bakery/"><strong>Fraction Bakery</strong>Slice pies, share cakes and count coins with Chef Pip in 40 fraction and decimal stations.<small>Grades 3–5 <span>Open app →</span></small></a>
       <a class="note" id="note-geography_bee" data-app="geography_bee" tabindex="-1" style="--color:var(--sky)" href="https://liybrary.github.io/geography_bee/"><strong>Geography Bee</strong>Train for the bee with capitals, flags, rivers, borders and landmarks.<small>Easy to hard <span>Open app →</span></small></a>
       <a class="note" id="note-codebusters-speedpractise" data-app="codebusters-speedpractise" tabindex="-1" style="--color:var(--lime)" href="https://liybrary.github.io/codebusters-speedpractise/"><strong>Codebusters</strong>Get faster with over 3,000 tournament ciphers, timed drills and flashcards.<small>Science Olympiad <span>Open app →</span></small></a>
-      <a class="book" data-app="vocalize" style="--color:var(--violet);--size:375px" href="https://maitreyeesingh2012-arch.github.io/vocalize/" aria-label="Vocalize" aria-describedby="note-vocalize"><i class="cord" aria-hidden="true"></i><b aria-hidden="true">Vocalize</b><img src="https://maitreyeesingh2012-arch.github.io/vocalize/icons/icon-192.png" alt=""></a>
-      <a class="book" data-app="sound_garden" style="--color:var(--coral);--size:335px" href="https://liybrary.github.io/sound_garden/" aria-label="Sound Garden" aria-describedby="note-sound_garden"><i class="cord" aria-hidden="true"></i><b aria-hidden="true">Sound Garden</b><img src="https://liybrary.github.io/sound_garden/icons/icon-192.png" alt=""></a>
-      <a class="book" data-app="geography_bee" style="--color:var(--sky);--size:400px" href="https://liybrary.github.io/geography_bee/" aria-label="Geography Bee" aria-describedby="note-geography_bee"><i class="cord" aria-hidden="true"></i><b aria-hidden="true">Geography Bee</b><img src="https://liybrary.github.io/geography_bee/icons/icon-192.png" alt=""></a>
-      <a class="book" data-app="codebusters-speedpractise" style="--color:var(--lime);--size:350px" href="https://liybrary.github.io/codebusters-speedpractise/" aria-label="Codebusters" aria-describedby="note-codebusters-speedpractise"><i class="cord" aria-hidden="true"></i><b aria-hidden="true">Codebusters</b><img src="https://liybrary.github.io/codebusters-speedpractise/icons/icon-192.png" alt=""></a>
+      <a class="note" id="note-vocalize" data-app="vocalize" tabindex="-1" style="--color:var(--violet)" href="https://maitreyeesingh2012-arch.github.io/vocalize/"><strong>Vocalize</strong>Your vocal coach. Sing, and get feedback on pitch, breath, vibrato and tone.<small>Ages 13+ <span>Open app →</span></small></a>
+      <a class="book" data-app="sound_garden" style="--color:var(--coral);--size:345px" href="https://liybrary.github.io/sound_garden/" aria-label="Sound Garden" aria-describedby="note-sound_garden"><i class="cord" aria-hidden="true"></i><b aria-hidden="true">Sound Garden</b><img src="https://liybrary.github.io/sound_garden/icons/icon-192.png" alt=""></a>
+      <a class="book" data-app="fraction-bakery" style="--color:var(--sun);--size:385px" href="https://liybrary.github.io/Fraction-bakery/" aria-label="Fraction Bakery" aria-describedby="note-fraction-bakery"><i class="cord" aria-hidden="true"></i><b aria-hidden="true">Fraction Bakery</b><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d93a3a'/%3E%3Ccircle cx='32' cy='34' r='20' fill='%23ffb547' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M32 34V14A20 20 0 0 1 52 34z' fill='%23fff1dc' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" alt=""></a>
+      <a class="book" data-app="geography_bee" style="--color:var(--sky);--size:410px" href="https://liybrary.github.io/geography_bee/" aria-label="Geography Bee" aria-describedby="note-geography_bee"><i class="cord" aria-hidden="true"></i><b aria-hidden="true">Geography Bee</b><img src="https://liybrary.github.io/geography_bee/icons/icon-192.png" alt=""></a>
+      <a class="book" data-app="codebusters-speedpractise" style="--color:var(--lime);--size:365px" href="https://liybrary.github.io/codebusters-speedpractise/" aria-label="Codebusters" aria-describedby="note-codebusters-speedpractise"><i class="cord" aria-hidden="true"></i><b aria-hidden="true">Codebusters</b><img src="https://liybrary.github.io/codebusters-speedpractise/icons/icon-192.png" alt=""></a>
+      <a class="book" data-app="vocalize" style="--color:var(--violet);--size:390px" href="https://maitreyeesingh2012-arch.github.io/vocalize/" aria-label="Vocalize" aria-describedby="note-vocalize"><i class="cord" aria-hidden="true"></i><b aria-hidden="true">Vocalize</b><img src="https://maitreyeesingh2012-arch.github.io/vocalize/icons/icon-192.png" alt=""></a>
     </div>
   </div>
 </header>
